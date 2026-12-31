@@ -33,7 +33,9 @@ the answer.
 
 ## Use
 
-Needs Node 22.19 or later and pnpm.
+Needs Node 22.19 or later and pnpm. Committing also needs
+[gitleaks](https://github.com/gitleaks/gitleaks) (`brew install gitleaks`), which blocks commits that
+contain secrets.
 
 ```sh
 pnpm install
