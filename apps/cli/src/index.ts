@@ -14,6 +14,7 @@ import {
   withApproval,
 } from "@super-harness/ai-core";
 
+import { runAgent } from "./agent.ts";
 import { approve, ask, review } from "./human.ts";
 import { readFileTool, writeFileTool } from "./tools.ts";
 
@@ -26,7 +27,12 @@ const USAGE = `Usage: pnpm cli <loop> <prompt...>
   plan <goal>            plan, let you review the plan, then run it
   team <prompt>          a lead delegates to a researcher and a writer
 
-Needs ANTHROPIC_API_KEY. Set MODEL to change the model.`;
+Needs ANTHROPIC_API_KEY. Set MODEL to change the model.
+
+  agent [prompt]         like tool, but saved: run it again to continue after a stop or a crash
+
+Needs CLOUDFLARE_API_KEY and CLOUDFLARE_ACCOUNT_ID, or MODEL=fake to try it without an account.
+Set MODEL to another Workers AI model, and SESSION to another file than .super-harness/session.sqlite.`;
 
 function createAgent(): AgentOptions {
   const models = createModels();
@@ -89,6 +95,10 @@ const COMMANDS = new Map<string, Command>([
 
 async function main(): Promise<void> {
   const [name = "", ...prompts] = process.argv.slice(2);
+  if (name === "agent") {
+    await runAgent(prompts.join(" "));
+    return;
+  }
   const command = COMMANDS.get(name);
   if (!command || prompts.length === 0) {
     console.error(USAGE);

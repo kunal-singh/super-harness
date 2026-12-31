@@ -15,6 +15,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "cli": "pnpm -s --filter @super-harness/ai-core build && node apps/cli/src/index.ts",
+    "web": "pnpm -s --filter @super-harness/ai-core build && pnpm --filter @super-harness/web dev",
+    "web:fake": "pnpm -s --filter @super-harness/ai-core build && pnpm --filter @super-harness/web dev:fake",
     "prepare": "lefthook install"
   },
   "devDependencies": {

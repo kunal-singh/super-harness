@@ -9,14 +9,25 @@
     "dev": { "dependsOn": ["^build"], "persistent": true, "cache": false },
     "lint": {
       "dependsOn": ["^build"],
-      "inputs": ["src/**", "package.json", "$TURBO_ROOT$/eslint.config.js"],
+      "inputs": ["src/**", "test/**", "public/**", "package.json", "$TURBO_ROOT$/eslint.config.js"],
       "outputs": []
     },
     "typecheck": {
       "dependsOn": ["^build"],
-      "inputs": ["src/**", "package.json", "tsconfig.json", "$TURBO_ROOT$/tsconfig.json"],
+      "inputs": [
+        "src/**",
+        "test/**",
+        "package.json",
+        "tsconfig.json",
+        "$TURBO_ROOT$/tsconfig.json"
+      ],
       "outputs": []
     },
-    "test": { "inputs": ["src/**", "package.json"], "outputs": [] }
+    "test": {
+      "dependsOn": ["^build"],
+      "inputs": ["src/**", "test/**", "public/**", "wrangler.jsonc", "package.json"],
+      "env": ["CRASH_RUNS"],
+      "outputs": []
+    }
   }
 }
