@@ -1,0 +1,9 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+onlyBuiltDependencies:
+  - esbuild
+  - lefthook
+# Its postinstall only prints a version-scheme notice.
+ignoredBuiltDependencies:
+  - protobufjs

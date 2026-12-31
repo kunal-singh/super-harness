@@ -1,0 +1,13 @@
+{
+  "name": "@super-harness/cli",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "eslint src",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@super-harness/ai-core": "workspace:*"
+  }
+}
