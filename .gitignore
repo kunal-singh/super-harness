@@ -7,3 +7,6 @@ dist/
 .env.*
 .DS_Store
 /.cocoindex_code/
+.dev.vars*
+.wrangler/
+.super-harness/

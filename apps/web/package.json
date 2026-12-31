@@ -1,0 +1,27 @@
+{
+  "name": "@super-harness/web",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --env workers-ai",
+    "dev:fake": "wrangler dev --env=''",
+    "lint": "eslint src test public",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p test",
+    "test": "node --test 'test/**/*.test.ts'"
+  },
+  "dependencies": {
+    "@earendil-works/chord": "1.12.0",
+    "@earendil-works/pi-ai": "1.12.0",
+    "@earendil-works/pi-durable": "1.12.0",
+    "@earendil-works/pi-schema": "1.12.0",
+    "@earendil-works/pi-telemetry": "1.12.0",
+    "@super-harness/ai-core": "workspace:*",
+    "agents": "0.39.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261229.1",
+    "wrangler": "^4.177.0"
+  }
+}

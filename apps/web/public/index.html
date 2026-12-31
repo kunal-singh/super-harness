@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>super-harness</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        max-width: 44rem;
+        margin: 0 auto;
+        padding: 1rem;
+        font:
+          1rem/1.5 system-ui,
+          sans-serif;
+      }
+      [data-role] {
+        margin: 0.75rem 0;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      [data-role="user"] {
+        font-weight: 600;
+      }
+      [data-role="tool"],
+      pre {
+        font-family: ui-monospace, monospace;
+        font-size: 0.875rem;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      form,
+      .approval div {
+        display: flex;
+        gap: 0.5rem;
+      }
+      input {
+        flex: 1;
+        min-width: 0;
+      }
+      input,
+      button {
+        padding: 0.5rem 0.75rem;
+        font: inherit;
+      }
+      .approval {
+        margin: 1rem 0;
+        padding: 1rem;
+        border: 1px solid;
+        border-radius: 0.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>super-harness</h1>
+    <p><strong>Local only.</strong> There is no login. <a href="/">New conversation</a></p>
+    <p>
+      <label>Your name (not verified) <input id="name" autocomplete="off" maxlength="50" /></label>
+    </p>
+    <main id="messages"></main>
+    <section id="approvals" aria-live="polite"></section>
+    <p id="status" role="status">Connecting…</p>
+    <form id="start">
+      <input id="text" aria-label="Message" autocomplete="off" required />
+      <button>Send</button>
+      <button type="button" id="stop">Stop</button>
+    </form>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

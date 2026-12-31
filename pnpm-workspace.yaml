@@ -4,6 +4,8 @@ packages:
 onlyBuiltDependencies:
   - esbuild
   - lefthook
-# Its postinstall only prints a version-scheme notice.
 ignoredBuiltDependencies:
+  # Its postinstall only prints a version-scheme notice.
   - protobufjs
+  # Its postinstall only speeds up the first start. The binary comes from its own package.
+  - workerd
